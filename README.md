@@ -1,4 +1,4 @@
-# CertRev
+# <img src="MacOSCertRev/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" alt="CertRev app icon" width="96" height="96" align="absmiddle"> CertRev
 
 CertRev is a Mac app for reading an X.509 certificate. Open a `.cer`, `.crt`, `.der`, `.pem`, PKCS#12 (`.p12`, `.pfx`), or PKCS#7 (`.p7b`, `.p7c`) file and review the certificate without importing it into Keychain and without OpenSSL.
 
