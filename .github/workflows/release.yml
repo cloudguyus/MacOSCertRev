@@ -21,7 +21,7 @@ jobs:
       - name: Resolve packages
         run: |
           xcodebuild -resolvePackageDependencies \
-            -project MacOSCertRev.xcodeproj \
+            -project CertScribe.xcodeproj \
             -scheme CertScribe \
             -derivedDataPath build/DerivedData
 
@@ -39,7 +39,7 @@ jobs:
           # generic/platform=macOS with ARCHS produces one app containing arm64 and x86_64.
           # The static-library patch is in Package.swift, so both slices use it.
           xcodebuild build \
-            -project MacOSCertRev.xcodeproj \
+            -project CertScribe.xcodeproj \
             -scheme CertScribe \
             -configuration Release \
             -destination 'generic/platform=macOS' \
@@ -53,7 +53,7 @@ jobs:
         run: |
           # Tests execute on the runner. arm64 is that machine; the Release app above is universal.
           xcodebuild test \
-            -project MacOSCertRev.xcodeproj \
+            -project CertScribe.xcodeproj \
             -scheme CertScribe \
             -configuration Debug \
             -destination 'platform=macOS,arch=arm64' \
@@ -135,10 +135,10 @@ jobs:
           printf '%s\n' "::add-mask::${basic}"
           header="http.https://github.com/.extraheader=AUTHORIZATION: basic ${basic}"
           git -c "$header" clone --depth 1 https://github.com/cloudguyus/homebrew-tap.git tap
-          python3 scripts/update-homebrew-cask.py tap/Casks/certrev.rb
+          python3 scripts/update-homebrew-cask.py tap/Casks/certscribe.rb
           git -C tap config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C tap config user.name "github-actions[bot]"
-          git -C tap add Casks/certrev.rb
+          git -C tap add Casks/certscribe.rb
           git -C tap commit -m "certscribe ${VERSION}"
           git -C tap -c "$header" push origin HEAD:main
           unset basic header

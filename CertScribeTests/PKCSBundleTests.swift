@@ -4,10 +4,10 @@ import XCTest
 
 final class PKCSBundleTests: XCTestCase {
     private let password = "test123"
-    private let leaf = "CertRev Test Leaf"
-    private let intermediate = "CertRev Test Intermediate CA"
-    private let root = "CertRev Test Root CA"
-    private let unrelated = "CertRev Test Unrelated"
+    private let leaf = "CertScribe Test Leaf"
+    private let intermediate = "CertScribe Test Intermediate CA"
+    private let root = "CertScribe Test Root CA"
+    private let unrelated = "CertScribe Test Unrelated"
 
     func testAES256PKCS12WithCorrectPassword() throws {
         let loaded = try open("leaf-aes256.p12", password: password)
@@ -68,7 +68,7 @@ final class PKCSBundleTests: XCTestCase {
         do {
             let loaded = try CertificateLoader.load(data: data, fileName: name, password: password)
             XCTAssertFalse(loaded.isEmpty)
-            XCTAssertEqual(try names(loaded), ["CertRev Keychain Style"])
+            XCTAssertEqual(try names(loaded), ["CertScribe Keychain Style"])
             XCTAssertEqual(loaded[0].privateKey?.description, "EC 256-bit")
             try assertNoSecret(in: loaded)
         } catch let error as CertificateLoadError {
@@ -268,7 +268,7 @@ final class PKCS12PromptTests: XCTestCase {
         XCTAssertNil(model.passwordPromptFileName)
         XCTAssertNil(model.errorMessage)
         XCTAssertEqual(model.fileName, "leaf-aes256.p12")
-        XCTAssertEqual(model.certificates.map(\.summary.commonName), ["CertRev Test Leaf"])
+        XCTAssertEqual(model.certificates.map(\.summary.commonName), ["CertScribe Test Leaf"])
         XCTAssertEqual(model.certificates.first?.privateKey?.description, "RSA 2048-bit")
         let privateKeyRow = model.certificates.first?.sections.flatMap(\.rows).first { $0.id == "privateKey.present" }
         XCTAssertEqual(privateKeyRow?.value, "Yes")
@@ -308,7 +308,7 @@ final class PKCS12PromptTests: XCTestCase {
             XCTAssertFalse(model.showsPasswordPrompt)
             XCTAssertEqual(model.fileName, "keychain-style-rc2-40-ec.p12")
             XCTAssertFalse(model.certificates.isEmpty)
-            XCTAssertEqual(model.certificates.map(\.summary.commonName), ["CertRev Keychain Style"])
+            XCTAssertEqual(model.certificates.map(\.summary.commonName), ["CertScribe Keychain Style"])
             XCTAssertEqual(model.certificates[0].privateKey?.description, "EC 256-bit")
         }
     }

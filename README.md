@@ -1,8 +1,8 @@
-# <img src="MacOSCertRev/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" alt="CertScribe app icon" width="96" height="96" align="absmiddle"> CertScribe
+# <img src="CertScribe/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" alt="CertScribe app icon" width="96" height="96" align="absmiddle"> CertScribe
 
 CertScribe is a native macOS X.509 certificate viewer and inspector. Open a `.cer`, `.crt`, `.der`, `.pem`, PKCS#12 (`.p12`, `.pfx`), or PKCS#7 (`.p7b`, `.p7c`) file and review the certificate, chain, and trust result without importing it into Keychain and without OpenSSL.
 
-The official build is the one published from [github.com/cloudguyus/MacOSCertRev](https://github.com/cloudguyus/MacOSCertRev).
+The official build is the one published from [github.com/cloudguyus/CertScribe](https://github.com/cloudguyus/CertScribe).
 
 Upcoming work includes generating certificate signing requests (CSRs) and creating self-signed or testing certificates.
 
@@ -39,28 +39,26 @@ macOS 15 or later. The published app is a universal binary for Apple silicon (ar
 ## Install with Homebrew
 
 ```
-brew install --cask cloudguyus/tap/certrev
+brew install --cask cloudguyus/tap/certscribe
 ```
 
 Upgrade with:
 
 ```
-brew upgrade --cask cloudguyus/tap/certrev
+brew upgrade --cask cloudguyus/tap/certscribe
 ```
 
-This is a public tap under the cloudguyus account. It is not the untapped `brew install --cask certrev` catalog. The cask token stays `certrev` until the tap is updated for the CertScribe name.
+This is a public tap under the cloudguyus account. It is not the untapped `brew install --cask certscribe` catalog.
 
-The first CertScribe Homebrew release installs `CertScribe.app`. `brew upgrade --cask cloudguyus/tap/certrev` may leave an older `CertRev.app` in Applications, because the updated cask no longer names that bundle. Remove `CertRev.app` after upgrading if it is still present.
-
-The bundle identifier is now `com.cloudguyus.CertScribe`. That is a new preferences domain and sandbox container, so a saved sidebar position from CertRev does not carry over. If an App Store record was already created with `com.cloudguyus.MacOSCertRev`, keep that identifier instead of changing it.
+The bundle identifier is `com.cloudguyus.CertScribe`.
 
 ## Install from a download
 
-Download `CertScribe-<version>.zip` from the [releases](https://github.com/cloudguyus/MacOSCertRev/releases) page, unzip it, and move `CertScribe.app` to Applications.
+Download `CertScribe-<version>.zip` from the [releases](https://github.com/cloudguyus/CertScribe/releases) page, unzip it, and move `CertScribe.app` to Applications.
 
 This build is ad-hoc signed. macOS has not notarized it, because the publisher does not yet have an Apple Developer ID. The first open of a downloaded copy can say the developer cannot be verified. Right-click CertScribe and choose Open. The Homebrew install clears that download flag when it can.
 
-A later release can replace this build with one signed by a Developer ID. The install command stays the same. `brew upgrade --cask cloudguyus/tap/certrev` moves an existing install onto that signed build.
+A later release can replace this build with one signed by a Developer ID. The install command stays the same. `brew upgrade --cask cloudguyus/tap/certscribe` moves an existing install onto that signed build.
 
 ## Privacy
 

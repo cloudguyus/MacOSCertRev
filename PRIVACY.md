@@ -42,4 +42,4 @@ If this policy changes, the updated text will be published with the app and in t
 
 ## Contact
 
-Questions about this policy can be filed on the project repository: [https://github.com/cloudguyus/MacOSCertRev](https://github.com/cloudguyus/MacOSCertRev).
+Questions about this policy can be filed on the project repository: [https://github.com/cloudguyus/CertScribe](https://github.com/cloudguyus/CertScribe).

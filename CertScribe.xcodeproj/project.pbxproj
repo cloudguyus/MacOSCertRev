@@ -29,11 +29,11 @@
 		A10000000000000000000004 /* CertScribe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CertScribe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000005 /* CertScribeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CertScribeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000029 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
-		A1000000000000000000002B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = MacOSCertRev/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A1000000000000000000002B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = CertScribe/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "CertScribe" target */ = {
+		A10000000000000000000003 /* Exceptions for "CertScribe" folder in "CertScribe" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				CertScribe.Debug.entitlements,
@@ -46,17 +46,17 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000001 /* MacOSCertRev */ = {
+		A10000000000000000000001 /* CertScribe */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "CertScribe" target */,
+				A10000000000000000000003 /* Exceptions for "CertScribe" folder in "CertScribe" target */,
 			);
-			path = MacOSCertRev;
+			path = CertScribe;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000002 /* MacOSCertRevTests */ = {
+		A10000000000000000000002 /* CertScribeTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MacOSCertRevTests;
+			path = CertScribeTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -95,8 +95,8 @@
 		A10000000000000000000009 = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000001 /* MacOSCertRev */,
-				A10000000000000000000002 /* MacOSCertRevTests */,
+				A10000000000000000000001 /* CertScribe */,
+				A10000000000000000000002 /* CertScribeTests */,
 				A10000000000000000000029 /* THIRD_PARTY_NOTICES.md */,
 				A1000000000000000000002B /* PrivacyInfo.xcprivacy */,
 				A10000000000000000000008 /* Products */,
@@ -119,7 +119,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000001 /* MacOSCertRev */,
+				A10000000000000000000001 /* CertScribe */,
 			);
 			name = CertScribe;
 			packageProductDependencies = (
@@ -144,7 +144,7 @@
 				A10000000000000000000023 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000002 /* MacOSCertRevTests */,
+				A10000000000000000000002 /* CertScribeTests */,
 			);
 			name = CertScribeTests;
 			packageProductDependencies = (
@@ -169,7 +169,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A10000000000000000000018 /* Build configuration list for PBXProject "MacOSCertRev" */;
+			buildConfigurationList = A10000000000000000000018 /* Build configuration list for PBXProject "CertScribe" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -342,7 +342,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/CertScribe.Debug.entitlements;
+				CODE_SIGN_ENTITLEMENTS = CertScribe/CertScribe.Debug.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -354,7 +354,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MacOSCertRev/Info.plist;
+				INFOPLIST_FILE = CertScribe/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CertScribe;
 				INFOPLIST_KEY_CFBundleName = CertScribe;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 cloudguyus";
@@ -377,8 +377,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/CertScribe.Release.entitlements;
+				CODE_SIGN_ENTITLEMENTS = CertScribe/CertScribe.Release.entitlements;
 				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 4;
@@ -388,7 +389,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MacOSCertRev/Info.plist;
+				INFOPLIST_FILE = CertScribe/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CertScribe;
 				INFOPLIST_KEY_CFBundleName = CertScribe;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 cloudguyus";
@@ -467,7 +468,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000018 /* Build configuration list for PBXProject "MacOSCertRev" */ = {
+		A10000000000000000000018 /* Build configuration list for PBXProject "CertScribe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000011 /* Debug */,

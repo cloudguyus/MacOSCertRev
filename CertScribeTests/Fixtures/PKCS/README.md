@@ -43,6 +43,7 @@ corrupt.
 | `leaf-empty-password.p12` | Same leaf. AES-256, blank password, MAC rewritten to the zero-length form macOS imports. |
 | `leaf-empty-password-openssl3.p12` | Same leaf before that rewrite. OpenSSL's split blank-password encoding. |
 | `leaf-legacy-rc2-3des.p12` | Same leaf. Legacy RC2 (certificates) and 3DES (private key), password `test123`. |
+| `keychain-style-rc2-40-ec.p12` | Self-signed EC P-256 leaf, no CA, friendly name set. Certificates use PBE-SHA1-RC2-40, the key uses PBE-SHA1-3DES, and the MAC is SHA-1 with 1 iteration. Password `test123`. This is the shape of `security export -f pkcs12`. |
 | `chain-aes256.p12` | Leaf, intermediate, and root, plus the leaf private key. AES-256, password `test123`. |
 | `chain-aes256.pfx` | A copy of `chain-aes256.p12`. |
 | `chain.p7b` | DER certs-only PKCS#7 of root, intermediate, and leaf. No password. |
@@ -52,5 +53,5 @@ corrupt.
 | `enveloped.p7b` | CMS enveloped data, not a certificate bundle. |
 | `corrupt.p12`, `corrupt.p7b` | Text that is not a valid bundle. |
 
-Common names: `CertRev Test Leaf`, `CertRev Test Intermediate CA`, `CertRev Test Root CA`, `CertRev Test Unrelated`.
+Common names: `CertScribe Test Leaf`, `CertScribe Test Intermediate CA`, `CertScribe Test Root CA`, `CertScribe Test Unrelated`.
 The leaf private key is RSA 2048.

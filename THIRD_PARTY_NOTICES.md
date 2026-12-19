@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-CertScribe includes the following open-source packages. Versions are those pinned in `MacOSCertRev.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+CertScribe includes the following open-source packages. Versions are those pinned in `CertScribe.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 
 | Package | Version | Role |
 | --- | --- | --- |

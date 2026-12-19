@@ -22,7 +22,7 @@ body:
     id: install-method
     attributes:
       label: Install method
-      description: Homebrew cask is `brew install --cask cloudguyus/tap/certrev`. The GitHub Release is the `CertScribe-<version>.zip` download.
+      description: Homebrew cask is `brew install --cask cloudguyus/tap/certscribe`. The GitHub Release is the `CertScribe-<version>.zip` download.
       options:
         - Homebrew cask
         - GitHub Release zip
