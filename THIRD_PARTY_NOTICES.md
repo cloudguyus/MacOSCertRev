@@ -10,7 +10,7 @@ CertScribe includes the following open-source packages. Versions are those pinne
 
 `swift-certificates`, `swift-asn1`, and `swift-crypto` are licensed under the Apache License, Version 2.0. The full license text is reproduced below.
 
-On Apple platforms, `swift-crypto` 4.5.2 uses CryptoKit for the `Crypto` product. The same package also vendors BoringSSL for non-Apple platforms. BoringSSL notices are included because that source is part of the resolved `swift-crypto` distribution. Gladman AES notices are **not** present in `swift-crypto` 4.5.2: the vendored BoringSSL tree contains no Gladman AES license file or notice.
+On Apple platforms, `swift-crypto` 4.5.2 uses CryptoKit for the `Crypto` product. The same package also vendors BoringSSL and XKCP (`CXKCP`) for non-Apple platforms. Those notices are included because that source is part of the resolved `swift-crypto` distribution. The vendored BoringSSL tree contains no Gladman AES license file. `swift-crypto` 4.5.2 does vendor Brian Gladman’s `brg_endian.h` in `Sources/CXKCP/FIPS202-opt64/`; that BSD-style notice is reproduced below.
 
 `swift-certificates` 1.21.1 includes UNIX timestamp conversion code derived from musl libc. The musl MIT notice from that source file is reproduced below. Test-only materials mentioned in the upstream NOTICE files (for example Wycheproof vectors, WebPKI test data, and pyca/cryptography test vectors) are not shipped in the CertScribe app.
 
@@ -445,6 +445,44 @@ This product contains a derivation of various files from SwiftNIO.
   * HOMEPAGE:
     * https://github.com/apple/swift-nio
 
+```
+
+---
+
+## XKCP / CXKCP (vendored by swift-crypto 4.5.2)
+
+`swift-crypto` 4.5.2 vendors XKCP sources listed in `Sources/CXKCP/vendored-sources.txt`. Most of those files carry the XKCP CC0 waiver:
+
+```
+To the extent possible under law, the implementer has waived all copyright
+and related or neighboring rights to the source code in this file.
+http://creativecommons.org/publicdomain/zero/1.0/
+```
+
+`Sources/CXKCP/FIPS202-opt64/brg_endian.h` carries this Brian Gladman notice:
+
+```
+Copyright (c) 1998-2008, Brian Gladman, Worcester, UK. All rights reserved.
+
+LICENSE TERMS
+
+The redistribution and use of this software (with or without changes)
+is allowed without the payment of fees or royalties provided that:
+
+1. source code distributions include the above copyright notice, this
+list of conditions and the following disclaimer;
+
+2. binary distributions include the above copyright notice, this list
+of conditions and the following disclaimer in their documentation;
+
+3. the name of the copyright holder is not used to endorse products
+built using this software without specific written permission.
+
+DISCLAIMER
+
+This software is provided 'as is' with no explicit or implied warranties
+in respect of its properties, including, but not limited to, correctness
+and/or fitness for purpose.
 ```
 
 ---

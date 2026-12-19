@@ -50,6 +50,10 @@ brew upgrade --cask cloudguyus/tap/certrev
 
 This is a public tap under the cloudguyus account. It is not the untapped `brew install --cask certrev` catalog. The cask token stays `certrev` until the tap is updated for the CertScribe name.
 
+The first CertScribe Homebrew release installs `CertScribe.app`. `brew upgrade --cask cloudguyus/tap/certrev` may leave an older `CertRev.app` in Applications, because the updated cask no longer names that bundle. Remove `CertRev.app` after upgrading if it is still present.
+
+The bundle identifier is now `com.cloudguyus.CertScribe`. That is a new preferences domain and sandbox container, so a saved sidebar position from CertRev does not carry over. If an App Store record was already created with `com.cloudguyus.MacOSCertRev`, keep that identifier instead of changing it.
+
 ## Install from a download
 
 Download `CertScribe-<version>.zip` from the [releases](https://github.com/cloudguyus/MacOSCertRev/releases) page, unzip it, and move `CertScribe.app` to Applications.
