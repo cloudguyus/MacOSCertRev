@@ -56,9 +56,9 @@ The bundle identifier is `com.cloudguyus.CertScribe`.
 
 Download `CertScribe-<version>.zip` from the [releases](https://github.com/cloudguyus/CertScribe/releases) page, unzip it, and move `CertScribe.app` to Applications.
 
-This build is ad-hoc signed. macOS has not notarized it, because the publisher does not yet have an Apple Developer ID. The first open of a downloaded copy can say the developer cannot be verified. Right-click CertScribe and choose Open. The Homebrew install clears that download flag when it can.
+Release builds are signed with a Developer ID Application certificate and notarized by Apple. After you move `CertScribe.app` to Applications, open it normally. The Homebrew cask installs that same signed and notarized app.
 
-A later release can replace this build with one signed by a Developer ID. The install command stays the same. `brew upgrade --cask cloudguyus/tap/certscribe` moves an existing install onto that signed build.
+`brew upgrade --cask cloudguyus/tap/certscribe` updates an existing install.
 
 ## Privacy
 
@@ -78,4 +78,4 @@ MIT. Copyright (c) 2026 cloudguyus. Copies of this code keep that copyright noti
 
 ## Publishing a version
 
-Bump `MARKETING_VERSION` in the Xcode project so it matches the tag, commit, and push a tag such as `v1.1.0`. The release workflow builds a universal app (arm64 and x86_64), publishes `CertScribe-1.1.0.zip` on GitHub, and updates the Homebrew tap checksum.
+Bump `MARKETING_VERSION` in the Xcode project so it matches the tag, commit, and push a tag such as `v1.1.0`. The release workflow builds a universal app (arm64 and x86_64), signs it with Developer ID, notarizes and staples it with Apple, publishes `CertScribe-1.1.0.zip` on GitHub, and updates the Homebrew tap checksum.
