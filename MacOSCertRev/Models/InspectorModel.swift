@@ -18,7 +18,7 @@ final class InspectorModel {
     var showsPasswordPrompt = false
     var passwordPromptFileName: String?
     var passwordPromptError: String?
-    /// On shows CertRev's field list. Off shows the system view, unless certificate text is on.
+    /// On shows CertScribe's field list. Off shows the system view, unless certificate text is on.
     var showsRaw = false
     /// On shows the same `-----BEGIN CERTIFICATE-----` text that Copy Certificate copies.
     var showsCertificateText = false

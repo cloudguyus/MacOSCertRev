@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import MacOSCertRev
+@testable import CertScribe
 
 final class PKCSBundleTests: XCTestCase {
     private let password = "test123"
@@ -331,7 +331,7 @@ final class PKCS12PromptTests: XCTestCase {
 
     private func temporaryCertificate() throws -> URL {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("certrev-pkcs-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("certscribe-pkcs-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appendingPathComponent("good.cer")
         try CertificateFixtures.leaf().write(to: url)

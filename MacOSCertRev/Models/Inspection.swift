@@ -24,7 +24,7 @@ struct CertificateSummary: Hashable, Sendable {
 
 /// Type and size of a private key that arrived with a certificate.
 ///
-/// This is the only information CertRev keeps. The key bytes and the PKCS#12
+/// This is the only information CertScribe keeps. The key bytes and the PKCS#12
 /// password are never stored here.
 struct PrivateKeySummary: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
     let algorithm: String
@@ -98,7 +98,7 @@ enum CertificateLoadError: Error, Equatable, LocalizedError {
         case .empty:
             return "The file is empty."
         case .privateKey:
-            return "This file contains a private key. CertRev only opens certificates."
+            return "This file contains a private key. CertScribe only opens certificates."
         case .pkcs12PasswordRequired:
             return "This PKCS#12 file needs a password."
         case .pkcs12WrongPassword:

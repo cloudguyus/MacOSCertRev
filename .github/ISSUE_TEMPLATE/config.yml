@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Usage questions
     url: "https://github.com/cloudguyus/MacOSCertRev#readme"
-    about: Questions about installing or using CertRev belong in the README. Use an issue form for bugs and feature requests.
+    about: Questions about installing or using CertScribe belong in the README. Use an issue form for bugs and feature requests.

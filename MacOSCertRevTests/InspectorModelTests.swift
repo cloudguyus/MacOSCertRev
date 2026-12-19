@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import MacOSCertRev
+@testable import CertScribe
 
 @MainActor
 final class InspectorModelTests: XCTestCase {
@@ -86,7 +86,7 @@ private struct OpenFixture {
 
     init() throws {
         directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("certrev-failed-open-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("certscribe-failed-open-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         certificateURL = directory.appendingPathComponent("good.cer")
         pkcs12URL = directory.appendingPathComponent("bag.p12")

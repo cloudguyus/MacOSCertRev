@@ -1,5 +1,5 @@
 import XCTest
-@testable import MacOSCertRev
+@testable import CertScribe
 
 final class CertificateLoaderTests: XCTestCase {
     func testPEMAndDERRoundTrip() throws {

@@ -2,24 +2,42 @@ import AppKit
 import SwiftUI
 
 @main
-struct MacOSCertRevApp: App {
+struct CertScribeApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = InspectorModel.shared
+    @State private var showsAbout = false
+    @State private var showsNotices = false
 
     var body: some Scene {
         WindowGroup {
             ContentView(model: model)
                 .background(WindowMinimumSize(size: NSSize(width: 980, height: 740)))
+                .sheet(isPresented: $showsAbout) {
+                    AboutView()
+                }
+                .sheet(isPresented: $showsNotices) {
+                    NoticesView()
+                }
         }
         .defaultSize(width: 1080, height: 760)
         // One toolbar, split with the sidebar, so the document title sits in the detail column.
         .windowToolbarStyle(.unified)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About CertScribe") {
+                    showsAbout = true
+                }
+            }
             CommandGroup(replacing: .newItem) {
                 Button("Open…") {
                     InspectorModel.shared.openPanel()
                 }
                 .keyboardShortcut("o")
+            }
+            CommandGroup(replacing: .help) {
+                Button("Open Source Notices") {
+                    showsNotices = true
+                }
             }
         }
     }

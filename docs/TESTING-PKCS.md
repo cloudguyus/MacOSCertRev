@@ -19,23 +19,23 @@ The PKCS#12 password is `test123`, except the blank-password files. Regenerating
 From the repository root:
 
 ```
-xcodebuild test -project MacOSCertRev.xcodeproj -scheme MacOSCertRev -destination 'platform=macOS'
+xcodebuild test -project MacOSCertRev.xcodeproj -scheme CertScribe -destination 'platform=macOS'
 ```
 
-In Xcode, open `MacOSCertRev.xcodeproj`, select the MacOSCertRev scheme, and press Command-U. The PKCS cases are `PKCSBundleTests` and `PKCS12PromptTests`. The rest of the existing suite should pass with them.
+In Xcode, open `MacOSCertRev.xcodeproj`, select the CertScribe scheme, and press Command-U. The PKCS cases are `PKCSBundleTests` and `PKCS12PromptTests`. The rest of the existing suite should pass with them.
 
 ## Run the app
 
-In Xcode, select the MacOSCertRev scheme and press Command-R.
+In Xcode, select the CertScribe scheme and press Command-R.
 
 From the command line:
 
 ```
-xcodebuild build -project MacOSCertRev.xcodeproj -scheme MacOSCertRev -destination 'platform=macOS' -derivedDataPath build/DerivedData
-open build/DerivedData/Build/Products/Debug/CertRev.app
+xcodebuild build -project MacOSCertRev.xcodeproj -scheme CertScribe -destination 'platform=macOS' -derivedDataPath build/DerivedData
+open build/DerivedData/Build/Products/Debug/CertScribe.app
 ```
 
-Finder "Open With" uses the app you built. If CertRev is missing from the menu, choose Other…, select that `CertRev.app`, and turn on Always Open With only if you mean to. The document types are registered as alternate handlers, so CertRev should appear without becoming the default.
+Finder "Open With" uses the app you built. If CertScribe is missing from the menu, choose Other…, select that `CertScribe.app`, and turn on Always Open With only if you mean to. The document types are registered as alternate handlers, so CertScribe should appear without becoming the default.
 
 The fixtures live at:
 
@@ -103,10 +103,10 @@ PKCS#12 from Keychain Access:
 1. Open Keychain Access and select a certificate that has a private key.
 2. Choose File > Export Items… and pick `.p12`.
 3. Set a password you can remember.
-4. In CertRev, use File > Open, drag the file onto the window, and Finder Open With.
+4. In CertScribe, use File > Open, drag the file onto the window, and Finder Open With.
 5. Enter that password. Expect the leaf and any intermediates that were in the export, in chain order, and a private-key line with the key's type and size. The password and the key bytes must not appear. Check RAW, the summary, and Copy Certificate.
 6. Try the password once with a wrong value and confirm the sheet says **The password is incorrect.**
-7. Quit CertRev. The password should not have been added to Keychain by CertRev. Keychain Access should not show a new item from this open.
+7. Quit CertScribe. The password should not have been added to Keychain by CertScribe. Keychain Access should not show a new item from this open.
 
 PKCS#7 from a CA:
 
@@ -116,8 +116,8 @@ PKCS#7 from a CA:
 
 ## Limits worth knowing
 
-- A blank password is two PKCS#12 passwords: no password (zero bytes) and an empty BMPString (two null bytes). OpenSSL 3 writes the two null bytes into the MAC and uses zero bytes for AES. `SecPKCS12Import` treats a blank passphrase as zero bytes for both, so that unmodified file cannot be opened. CertRev reports that encoding instead of calling the file corrupt. `leaf-empty-password.p12` is the same export with the MAC rewritten to the zero-length form. The script needs `python3` for that rewrite.
-- Legacy RC2/3DES support depends on the macOS version. CertRev checks the password against the PKCS#12 MAC first, then asks Security.framework to decrypt. If macOS can still decrypt those ciphers, the file opens. If it cannot, the message names RC2/3DES instead of blaming the password.
+- A blank password is two PKCS#12 passwords: no password (zero bytes) and an empty BMPString (two null bytes). OpenSSL 3 writes the two null bytes into the MAC and uses zero bytes for AES. `SecPKCS12Import` treats a blank passphrase as zero bytes for both, so that unmodified file cannot be opened. CertScribe reports that encoding instead of calling the file corrupt. `leaf-empty-password.p12` is the same export with the MAC rewritten to the zero-length form. The script needs `python3` for that rewrite.
+- Legacy RC2/3DES support depends on the macOS version. CertScribe checks the password against the PKCS#12 MAC first, then asks Security.framework to decrypt. If macOS can still decrypt those ciphers, the file opens. If it cannot, the message names RC2/3DES instead of blaming the password.
 - A PKCS#12 MAC with more than 5,000,000 iterations is not checked in the app. `SecPKCS12Import` still decides, and the wrong-password and legacy messages are less precise for that file.
 - A PKCS#12 file with no MAC at all uses the status code from `SecPKCS12Import`. A wrong password on that kind of file can be reported as corrupt if macOS does not return an authentication failure.
 - `SecPKCS12Import` returns the identity and its certificate chain. A certificate that was inside the file but is not part of that chain can be omitted.

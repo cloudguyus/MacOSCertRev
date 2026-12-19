@@ -7,7 +7,7 @@ struct ContentView: View {
         Group {
             if model.certificates.isEmpty {
                 emptyState
-                    .navigationTitle("CertRev")
+                    .navigationTitle("CertScribe")
                     .toolbar { InspectorToolbar(model: model) }
             } else {
                 InspectorView(model: model)

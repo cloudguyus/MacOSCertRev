@@ -28,7 +28,7 @@ file the app is expected to open.
 
 `leaf-empty-password-openssl3.p12` is the same export before that rewrite.
 OpenSSL writes two null bytes into the MAC and a zero-length password into the
-AES encryption. A blank passphrase on macOS does not match that MAC, so CertRev
+AES encryption. A blank passphrase on macOS does not match that MAC, so CertScribe
 reports a blank-password encoding it cannot import instead of calling the file
 corrupt.
 

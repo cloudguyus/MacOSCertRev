@@ -15,8 +15,8 @@
                   <BuildableReference
                      BuildableIdentifier = "primary"
                      BlueprintIdentifier = "A1000000000000000000000A"
-                     BuildableName = "CertRev.app"
-                     BlueprintName = "MacOSCertRev"
+                     BuildableName = "CertScribe.app"
+                     BlueprintName = "CertScribe"
                      ReferencedContainer = "container:MacOSCertRev.xcodeproj">
                   </BuildableReference>
                </EnvironmentBuildable>
@@ -33,8 +33,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A1000000000000000000000A"
-               BuildableName = "CertRev.app"
-               BlueprintName = "MacOSCertRev"
+               BuildableName = "CertScribe.app"
+               BlueprintName = "CertScribe"
                ReferencedContainer = "container:MacOSCertRev.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -47,8 +47,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A1000000000000000000000B"
-               BuildableName = "MacOSCertRevTests.xctest"
-               BlueprintName = "MacOSCertRevTests"
+               BuildableName = "CertScribeTests.xctest"
+               BlueprintName = "CertScribeTests"
                ReferencedContainer = "container:MacOSCertRev.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -65,8 +65,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A1000000000000000000000B"
-               BuildableName = "MacOSCertRevTests.xctest"
-               BlueprintName = "MacOSCertRevTests"
+               BuildableName = "CertScribeTests.xctest"
+               BlueprintName = "CertScribeTests"
                ReferencedContainer = "container:MacOSCertRev.xcodeproj">
             </BuildableReference>
          </TestableReference>
@@ -87,8 +87,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A1000000000000000000000A"
-            BuildableName = "CertRev.app"
-            BlueprintName = "MacOSCertRev"
+            BuildableName = "CertScribe.app"
+            BlueprintName = "CertScribe"
             ReferencedContainer = "container:MacOSCertRev.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -104,8 +104,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A1000000000000000000000A"
-            BuildableName = "CertRev.app"
-            BlueprintName = "MacOSCertRev"
+            BuildableName = "CertScribe.app"
+            BlueprintName = "CertScribe"
             ReferencedContainer = "container:MacOSCertRev.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

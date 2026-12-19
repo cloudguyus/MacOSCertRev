@@ -13,7 +13,7 @@ struct InspectorView: View {
                     // The sidebar segment keeps the traffic lights only. The filename
                     // belongs to the detail column, so it cannot cross the divider.
                     .toolbar(removing: .title)
-                    .background(SplitViewAutosave(name: "CertRevInspectorSplit"))
+                    .background(SplitViewAutosave(name: "CertScribeInspectorSplit"))
             } detail: {
                 detailColumn
             }
@@ -61,7 +61,7 @@ struct InspectorView: View {
     }
 
     private var documentTitle: String {
-        model.fileName ?? "CertRev"
+        model.fileName ?? "CertScribe"
     }
 
     private var certificateList: some View {

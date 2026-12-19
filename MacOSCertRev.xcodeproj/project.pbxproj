@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1000000000000000000002A /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000029 /* THIRD_PARTY_NOTICES.md */; };
+		A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000002B /* PrivacyInfo.xcprivacy */; };
 		A1000000000000000000001F /* X509 in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000001C /* X509 */; };
 		A10000000000000000000020 /* X509 in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000001D /* X509 */; };
 		A10000000000000000000027 /* SwiftASN1 in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000025 /* SwiftASN1 */; };
@@ -19,22 +21,27 @@
 			containerPortal = A1000000000000000000000C /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A1000000000000000000000A;
-			remoteInfo = MacOSCertRev;
+			remoteInfo = CertScribe;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000004 /* CertRev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CertRev.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000005 /* MacOSCertRevTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacOSCertRevTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000004 /* CertScribe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CertScribe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000005 /* CertScribeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CertScribeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000029 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		A1000000000000000000002B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = MacOSCertRev/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "MacOSCertRev" target */ = {
+		A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "CertScribe" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				CertScribe.Debug.entitlements,
+				CertScribe.Release.entitlements,
 				Info.plist,
+				PrivacyInfo.xcprivacy,
 			);
-			target = A1000000000000000000000A /* MacOSCertRev */;
+			target = A1000000000000000000000A /* CertScribe */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -42,7 +49,7 @@
 		A10000000000000000000001 /* MacOSCertRev */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "MacOSCertRev" target */,
+				A10000000000000000000003 /* Exceptions for "MacOSCertRev" folder in "CertScribe" target */,
 			);
 			path = MacOSCertRev;
 			sourceTree = "<group>";
@@ -79,8 +86,8 @@
 		A10000000000000000000008 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000004 /* CertRev.app */,
-				A10000000000000000000005 /* MacOSCertRevTests.xctest */,
+				A10000000000000000000004 /* CertScribe.app */,
+				A10000000000000000000005 /* CertScribeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -90,6 +97,8 @@
 			children = (
 				A10000000000000000000001 /* MacOSCertRev */,
 				A10000000000000000000002 /* MacOSCertRevTests */,
+				A10000000000000000000029 /* THIRD_PARTY_NOTICES.md */,
+				A1000000000000000000002B /* PrivacyInfo.xcprivacy */,
 				A10000000000000000000008 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -97,9 +106,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1000000000000000000000A /* MacOSCertRev */ = {
+		A1000000000000000000000A /* CertScribe */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000017 /* Build configuration list for PBXNativeTarget "MacOSCertRev" */;
+			buildConfigurationList = A10000000000000000000017 /* Build configuration list for PBXNativeTarget "CertScribe" */;
 			buildPhases = (
 				A1000000000000000000000D /* Sources */,
 				A10000000000000000000006 /* Frameworks */,
@@ -112,18 +121,18 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000001 /* MacOSCertRev */,
 			);
-			name = MacOSCertRev;
+			name = CertScribe;
 			packageProductDependencies = (
 				A1000000000000000000001C /* X509 */,
 				A10000000000000000000025 /* SwiftASN1 */,
 			);
-			productName = MacOSCertRev;
-			productReference = A10000000000000000000004 /* CertRev.app */;
+			productName = CertScribe;
+			productReference = A10000000000000000000004 /* CertScribe.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A1000000000000000000000B /* MacOSCertRevTests */ = {
+		A1000000000000000000000B /* CertScribeTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000019 /* Build configuration list for PBXNativeTarget "MacOSCertRevTests" */;
+			buildConfigurationList = A10000000000000000000019 /* Build configuration list for PBXNativeTarget "CertScribeTests" */;
 			buildPhases = (
 				A1000000000000000000000F /* Sources */,
 				A10000000000000000000007 /* Frameworks */,
@@ -137,13 +146,13 @@
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000002 /* MacOSCertRevTests */,
 			);
-			name = MacOSCertRevTests;
+			name = CertScribeTests;
 			packageProductDependencies = (
 				A1000000000000000000001D /* X509 */,
 				A10000000000000000000026 /* SwiftASN1 */,
 			);
-			productName = MacOSCertRevTests;
-			productReference = A10000000000000000000005 /* MacOSCertRevTests.xctest */;
+			productName = CertScribeTests;
+			productReference = A10000000000000000000005 /* CertScribeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -178,8 +187,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1000000000000000000000A /* MacOSCertRev */,
-				A1000000000000000000000B /* MacOSCertRevTests */,
+				A1000000000000000000000A /* CertScribe */,
+				A1000000000000000000000B /* CertScribeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -189,6 +198,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1000000000000000000002A /* THIRD_PARTY_NOTICES.md in Resources */,
+				A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -221,7 +232,7 @@
 /* Begin PBXTargetDependency section */
 		A10000000000000000000023 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A1000000000000000000000A /* MacOSCertRev */;
+			target = A1000000000000000000000A /* CertScribe */;
 			targetProxy = A10000000000000000000022 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -331,7 +342,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/MacOSCertRev.entitlements;
+				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/CertScribe.Debug.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -344,16 +355,18 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacOSCertRev/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = CertRev;
+				INFOPLIST_KEY_CFBundleDisplayName = CertScribe;
+				INFOPLIST_KEY_CFBundleName = CertScribe;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 cloudguyus";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.MacOSCertRev;
-				PRODUCT_MODULE_NAME = MacOSCertRev;
-				PRODUCT_NAME = CertRev;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.CertScribe;
+				PRODUCT_MODULE_NAME = CertScribe;
+				PRODUCT_NAME = CertScribe;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
@@ -364,7 +377,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/MacOSCertRev.entitlements;
+				CODE_SIGN_ENTITLEMENTS = MacOSCertRev/CertScribe.Release.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -376,16 +389,18 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacOSCertRev/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = CertRev;
+				INFOPLIST_KEY_CFBundleDisplayName = CertScribe;
+				INFOPLIST_KEY_CFBundleName = CertScribe;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 cloudguyus";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.MacOSCertRev;
-				PRODUCT_MODULE_NAME = MacOSCertRev;
-				PRODUCT_NAME = CertRev;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.CertScribe;
+				PRODUCT_MODULE_NAME = CertScribe;
+				PRODUCT_NAME = CertScribe;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
@@ -407,12 +422,12 @@
 					"@loader_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.MacOSCertRevTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.CertScribeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CertRev.app/Contents/MacOS/CertRev";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CertScribe.app/Contents/MacOS/CertScribe";
 			};
 			name = Debug;
 		};
@@ -431,19 +446,19 @@
 					"@loader_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.MacOSCertRevTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cloudguyus.CertScribeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CertRev.app/Contents/MacOS/CertRev";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CertScribe.app/Contents/MacOS/CertScribe";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A10000000000000000000017 /* Build configuration list for PBXNativeTarget "MacOSCertRev" */ = {
+		A10000000000000000000017 /* Build configuration list for PBXNativeTarget "CertScribe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000013 /* Debug */,
@@ -461,7 +476,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000019 /* Build configuration list for PBXNativeTarget "MacOSCertRevTests" */ = {
+		A10000000000000000000019 /* Build configuration list for PBXNativeTarget "CertScribeTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000015 /* Debug */,

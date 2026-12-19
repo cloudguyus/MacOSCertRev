@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with CertRev on macOS.
+description: Report a problem with CertScribe on macOS.
 labels: ["bug"]
 body:
   - type: markdown
@@ -12,7 +12,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: CertRev version
+      label: CertScribe version
       description: Shown in the About window, or as CFBundleShortVersionString in Info.plist. For example, 1.0.1.
       placeholder: "1.0.1"
     validations:
@@ -22,7 +22,7 @@ body:
     id: install-method
     attributes:
       label: Install method
-      description: Homebrew cask is `brew install --cask cloudguyus/tap/certrev`. The GitHub Release is the `CertRev-<version>.zip` download.
+      description: Homebrew cask is `brew install --cask cloudguyus/tap/certrev`. The GitHub Release is the `CertScribe-<version>.zip` download.
       options:
         - Homebrew cask
         - GitHub Release zip
@@ -70,8 +70,8 @@ body:
     id: what-happened
     attributes:
       label: What happened
-      description: What CertRev did, including any error text shown in the app. Leave out private keys, passwords, and sensitive certificate contents.
-      placeholder: CertRev showed an error when I opened the file.
+      description: What CertScribe did, including any error text shown in the app. Leave out private keys, passwords, and sensitive certificate contents.
+      placeholder: CertScribe showed an error when I opened the file.
     validations:
       required: true
 
@@ -79,7 +79,7 @@ body:
     id: expected
     attributes:
       label: Expected behavior
-      description: What you expected CertRev to do instead.
+      description: What you expected CertScribe to do instead.
     validations:
       required: false
 
@@ -89,7 +89,7 @@ body:
       label: Steps to reproduce
       description: Steps from a fresh launch through the failure. Do not paste sensitive certificate contents.
       placeholder: |
-        1. Open CertRev
+        1. Open CertScribe
         2. Open the certificate file
         3. See the error
     validations:

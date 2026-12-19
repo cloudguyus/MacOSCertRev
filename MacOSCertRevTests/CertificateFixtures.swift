@@ -62,9 +62,9 @@ enum CertificateFixtures {
         let rootKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
         let intermediateKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
         let leafKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
-        let rootName = try distinguishedName("CertRev Trust Root")
-        let intermediateName = try distinguishedName("CertRev Trust Intermediate")
-        let leafName = try distinguishedName("CertRev Trust Leaf")
+        let rootName = try distinguishedName("CertScribe Trust Root")
+        let intermediateName = try distinguishedName("CertScribe Trust Intermediate")
+        let leafName = try distinguishedName("CertScribe Trust Leaf")
         let rootSKI = SubjectKeyIdentifier(hash: rootKey.publicKey)
         let intermediateSKI = SubjectKeyIdentifier(hash: intermediateKey.publicKey)
 
@@ -111,7 +111,7 @@ enum CertificateFixtures {
     private static func distinguishedName(_ commonName: String) throws -> DistinguishedName {
         try DistinguishedName {
             CountryName("US")
-            OrganizationName("CertRev")
+            OrganizationName("CertScribe")
             CommonName(commonName)
         }
     }
@@ -146,7 +146,7 @@ enum CertificateFixtures {
         let privateKey = Certificate.PrivateKey(P256.Signing.PrivateKey())
         let name = try DistinguishedName {
             CountryName("US")
-            OrganizationName("CertRev")
+            OrganizationName("CertScribe")
             CommonName(commonName)
         }
         let now = Date()
