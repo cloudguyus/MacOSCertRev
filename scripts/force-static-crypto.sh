@@ -10,11 +10,11 @@
 # Two different directories are called DerivedData:
 # - The release workflow's -derivedDataPath (build/DerivedData) contains
 #   SourcePackages directly. FORCE_STATIC_CRYPTO_STRICT=1, or that kind of
-#   path with no MacOSCertRev-<hash> child, must fail when the checkout is
+#   path with no CertScribe-<hash> child, must fail when the checkout is
 #   missing. A home DerivedData checkout must not hide that miss.
 # - A scheme pre-action exports DERIVED_DATA_DIR as the DerivedData container
 #   (~/Library/Developer/Xcode/DerivedData). SourcePackages lives in
-#   MacOSCertRev-<hash> under that container. The hash folder is also what
+#   CertScribe-<hash> under that container. The hash folder is also what
 #   BUILD_DIR / SYMROOT / OBJROOT point at when Xcode has filled them in.
 #
 # This script never runs xcodebuild. A nested resolve races the outer build:
@@ -125,7 +125,7 @@ has_project_children() {
   local child
   [ -d "$root" ] || return 1
   shopt -s nullglob
-  for child in "$root"/MacOSCertRev-*; do
+  for child in "$root"/CertScribe-*; do
     if [ -d "$child" ]; then
       return 0
     fi
@@ -138,7 +138,7 @@ add_project_children() {
   local child
   [ -d "$root" ] || return 0
   shopt -s nullglob
-  for child in "$root"/MacOSCertRev-*; do
+  for child in "$root"/CertScribe-*; do
     if [ -d "$child" ]; then
       add_root "$child"
     fi
@@ -146,19 +146,19 @@ add_project_children() {
 }
 
 # A -derivedDataPath directory holds SourcePackages or Build directly.
-# MacOSCertRev-<hash> is the per-project folder inside the default container.
+# CertScribe-<hash> is the per-project folder inside the default container.
 is_project_root() {
   local root="${1%/}"
   local base
   # The container can contain a stray Build directory. It is still the folder
-  # that holds MacOSCertRev-<hash>, not the directory xcodebuild -derivedDataPath
+  # that holds CertScribe-<hash>, not the directory xcodebuild -derivedDataPath
   # would use.
   if is_xcode_container "$root"; then
     return 1
   fi
   base="$(basename "$root")"
   case "$base" in
-    MacOSCertRev-*) return 0 ;;
+    CertScribe-*) return 0 ;;
   esac
   if [ -d "$root/SourcePackages" ] || [ -d "$root/Build" ]; then
     return 0
@@ -167,7 +167,7 @@ is_project_root() {
 }
 
 # Xcode's scheme environment sets DERIVED_DATA_DIR to the container that holds
-# MacOSCertRev-<hash>, including when that container is still empty.
+# CertScribe-<hash>, including when that container is still empty.
 is_xcode_container() {
   local root="${1%/}"
   if [ "$root" = "$HOME/Library/Developer/Xcode/DerivedData" ]; then

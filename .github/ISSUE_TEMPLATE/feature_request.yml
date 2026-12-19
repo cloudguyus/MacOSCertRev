@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a change or new capability for CertRev.
+description: Suggest a change or new capability for CertScribe.
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -7,7 +7,7 @@ body:
     attributes:
       label: Problem or use case
       description: What you are trying to do with a certificate, and what gets in the way today.
-      placeholder: I need to inspect a certificate that CertRev cannot open.
+      placeholder: I need to inspect a certificate that CertScribe cannot open.
     validations:
       required: true
 
@@ -15,7 +15,7 @@ body:
     id: solution
     attributes:
       label: Proposed solution
-      description: What CertRev should do, and how you would use it.
+      description: What CertScribe should do, and how you would use it.
     validations:
       required: true
 
@@ -31,7 +31,7 @@ body:
     id: area
     attributes:
       label: Area
-      description: The part of CertRev this request is about.
+      description: The part of CertScribe this request is about.
       options:
         - file formats / import
         - certificate details view

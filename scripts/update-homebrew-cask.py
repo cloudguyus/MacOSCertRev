@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replace the version and sha256 in the CertRev Homebrew cask."""
+"""Replace the version and sha256 in the CertScribe Homebrew cask."""
 
 import os
 import pathlib

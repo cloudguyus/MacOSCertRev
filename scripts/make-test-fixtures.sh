@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerates the throwaway PKCS#12 and PKCS#7 fixtures used by MacOSCertRevTests.
+# Regenerates the throwaway PKCS#12 and PKCS#7 fixtures used by CertScribeTests.
 #
 # The certificates and private keys are generated here and are not secrets.
 # The PKCS#12 password is test123, or empty for the empty-password files.
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="$root/MacOSCertRevTests/Fixtures/PKCS"
+out="$root/CertScribeTests/Fixtures/PKCS"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -55,33 +55,33 @@ EOF
 
 openssl req -x509 -newkey rsa:2048 -nodes \
   -keyout root.key -out root.crt -days 3650 \
-  -subj "/CN=CertRev Test Root CA" \
+  -subj "/CN=CertScribe Test Root CA" \
   -addext "basicConstraints=critical,CA:TRUE" \
   -addext "keyUsage=critical,keyCertSign,cRLSign" \
   -addext "subjectKeyIdentifier=hash"
 
 openssl req -newkey rsa:2048 -nodes \
   -keyout intermediate.key -out intermediate.csr \
-  -subj "/CN=CertRev Test Intermediate CA"
+  -subj "/CN=CertScribe Test Intermediate CA"
 openssl x509 -req -in intermediate.csr -CA root.crt -CAkey root.key -CAcreateserial \
   -out intermediate.crt -days 3650 -extfile ca.ext
 
 openssl req -newkey rsa:2048 -nodes \
   -keyout leaf.key -out leaf.csr \
-  -subj "/CN=CertRev Test Leaf"
+  -subj "/CN=CertScribe Test Leaf"
 openssl x509 -req -in leaf.csr -CA intermediate.crt -CAkey intermediate.key -CAcreateserial \
   -out leaf.crt -days 825 -extfile leaf.ext
 
 openssl req -x509 -newkey rsa:2048 -nodes \
   -keyout unrelated.key -out unrelated.crt -days 3650 \
-  -subj "/CN=CertRev Test Unrelated" \
+  -subj "/CN=CertScribe Test Unrelated" \
   -addext "basicConstraints=critical,CA:FALSE" \
   -addext "subjectKeyIdentifier=hash"
 
 # Self-signed EC P-256 leaf, no CA. Matches a one-identity Keychain Access export.
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
   -keyout keychain-ec.key -out keychain-ec.crt -days 3650 \
-  -subj "/CN=CertRev Keychain Style"
+  -subj "/CN=CertScribe Keychain Style"
 
 cat intermediate.crt root.crt > chain-cas.crt
 printf 'not a secret\n' > payload.txt
@@ -120,7 +120,7 @@ export_keychain_style() {
   fi
   local args=(
     -inkey keychain-ec.key -in keychain-ec.crt
-    -name "CertRev Keychain Style"
+    -name "CertScribe Keychain Style"
     -certpbe PBE-SHA1-RC2-40 -keypbe PBE-SHA1-3DES
     -macalg "$macalg" -iter 2048
     -passout pass:test123
@@ -220,12 +220,12 @@ PY
 }
 
 export_modern "$out/leaf-aes256.p12" \
-  -inkey leaf.key -in leaf.crt -name "CertRev Test Leaf" -passout pass:test123
+  -inkey leaf.key -in leaf.crt -name "CertScribe Test Leaf" -passout pass:test123
 export_legacy "$out/leaf-legacy-rc2-3des.p12" \
-  -inkey leaf.key -in leaf.crt -name "CertRev Test Leaf" -passout pass:test123
+  -inkey leaf.key -in leaf.crt -name "CertScribe Test Leaf" -passout pass:test123
 export_keychain_style "$out/keychain-style-rc2-40-ec.p12"
 export_modern "$out/chain-aes256.p12" \
-  -inkey leaf.key -in leaf.crt -certfile chain-cas.crt -name "CertRev Test Leaf" -passout pass:test123
+  -inkey leaf.key -in leaf.crt -certfile chain-cas.crt -name "CertScribe Test Leaf" -passout pass:test123
 cp "$out/chain-aes256.p12" "$out/chain-aes256.pfx"
 
 openssl crl2pkcs7 -nocrl \
@@ -334,7 +334,7 @@ PY
 }
 
 export_modern "$out/leaf-empty-password-openssl3.p12" \
-  -inkey leaf.key -in leaf.crt -name "CertRev Test Leaf" -passout pass:
+  -inkey leaf.key -in leaf.crt -name "CertScribe Test Leaf" -passout pass:
 # Unmodified OpenSSL export. Its MAC is the two-null BMPString, which
 # SecPKCS12Import rejects for a blank passphrase.
 cp "$out/leaf-empty-password-openssl3.p12" "$out/leaf-empty-password.p12"
@@ -418,7 +418,7 @@ file the app is expected to open.
 
 `leaf-empty-password-openssl3.p12` is the same export before that rewrite.
 OpenSSL writes two null bytes into the MAC and a zero-length password into the
-AES encryption. A blank passphrase on macOS does not match that MAC, so CertRev
+AES encryption. A blank passphrase on macOS does not match that MAC, so CertScribe
 reports a blank-password encoding it cannot import instead of calling the file
 corrupt.
 
@@ -443,7 +443,7 @@ corrupt.
 | `enveloped.p7b` | CMS enveloped data, not a certificate bundle. |
 | `corrupt.p12`, `corrupt.p7b` | Text that is not a valid bundle. |
 
-Common names: `CertRev Test Leaf`, `CertRev Test Intermediate CA`, `CertRev Test Root CA`, `CertRev Test Unrelated`.
+Common names: `CertScribe Test Leaf`, `CertScribe Test Intermediate CA`, `CertScribe Test Root CA`, `CertScribe Test Unrelated`.
 The leaf private key is RSA 2048.
 EOF
 
